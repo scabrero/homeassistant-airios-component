@@ -116,7 +116,7 @@ class AiriosEntity(CoordinatorEntity[AiriosDataUpdateCoordinator]):
             and (brdg_rf_address != self.rf_address)
             and coordinator.bridge_device_id is not None
         ):
-            self._attr_device_info["via_device_id"] = coordinator.bridge_device_id
+            self._attr_device_info.via_device_id = coordinator.bridge_device_id
 
         self._attr_unique_id = f"{self.rf_address}-{key}"
         _LOGGER.debug("Entity %s has unique id %s", key, self._attr_unique_id)
