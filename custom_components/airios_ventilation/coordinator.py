@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import datetime as dt
 import logging
 import typing
 
@@ -13,6 +12,7 @@ from pyairios.exceptions import AiriosException
 from .const import DEFAULT_NAME
 
 if typing.TYPE_CHECKING:
+    from datetime import timedelta as td
     from homeassistant.core import HomeAssistant
     from pyairios import Airios
 
@@ -37,7 +37,7 @@ class AiriosDataUpdateCoordinator(DataUpdateCoordinator[AiriosData]):
             hass,
             _LOGGER,
             name=f"{DEFAULT_NAME} DataUpdateCoordinator",
-            update_interval=dt.timedelta(seconds=update_interval),
+            update_interval=td(seconds=update_interval),
         )
         self.api = api
         self.fetch_result_status = fetch_result_status
