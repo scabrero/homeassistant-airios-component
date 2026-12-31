@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import logging
 import typing
+from datetime import timedelta as td
 
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from pyairios.data_model import AiriosData
 from pyairios.exceptions import AiriosException
 
 from .const import DEFAULT_NAME
-from datetime import timedelta as td
 
 if typing.TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
