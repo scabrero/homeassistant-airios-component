@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import logging
 import typing
 
@@ -37,7 +37,7 @@ class AiriosDataUpdateCoordinator(DataUpdateCoordinator[AiriosData]):
             hass,
             _LOGGER,
             name=f"{DEFAULT_NAME} DataUpdateCoordinator",
-            update_interval=datetime.timedelta(seconds=update_interval),
+            update_interval=dt.timedelta(seconds=update_interval),
         )
         self.api = api
         self.fetch_result_status = fetch_result_status
