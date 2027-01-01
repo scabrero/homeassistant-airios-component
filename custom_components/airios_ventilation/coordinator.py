@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import datetime
 import logging
 import typing
+from datetime import timedelta as td
 
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from pyairios.data_model import AiriosData
@@ -37,7 +37,7 @@ class AiriosDataUpdateCoordinator(DataUpdateCoordinator[AiriosData]):
             hass,
             _LOGGER,
             name=f"{DEFAULT_NAME} DataUpdateCoordinator",
-            update_interval=datetime.timedelta(seconds=update_interval),
+            update_interval=td(seconds=update_interval),
         )
         self.api = api
         self.fetch_result_status = fetch_result_status

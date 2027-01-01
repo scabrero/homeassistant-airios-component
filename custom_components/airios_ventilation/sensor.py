@@ -45,7 +45,7 @@ from .entity import (
 
 if typing.TYPE_CHECKING:
     from collections.abc import Callable
-    from datetime import timedelta
+    from datetime import timedelta as td
 
     from homeassistant.config_entries import ConfigEntry, ConfigSubentry
     from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -80,7 +80,7 @@ VMD_ERROR_CODE_MAP: dict[VMDErrorCode, str] = {
 }
 
 
-def power_on_time_value_fn(v: timedelta) -> StateType:
+def power_on_time_value_fn(v: td) -> StateType:
     """Convert timedelta to sensor's value."""
     return v.total_seconds()
 
